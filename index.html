@@ -6,6 +6,8 @@
     <title>NEON PENALTI - 6 Bölgeli Online Düello</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- PeerJS CDN (Sunucusuz, hesapsız 2 kişilik bağlantı) -->
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
     <!-- Google Fonts: Orbitron & Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
 
@@ -14,9 +16,8 @@
             --bg-dark: #070711;
             --neon-cyan: #00f3ff;
             --neon-pink: #ff007f;
-            --neon-gold: #ffe600;
-            --neon-green: #00ff9d;
-            --neon-purple: #b026ff;
+            --neon-gold: #ffd700;
+            --neon-green: #00ff88;
         }
 
         body {
@@ -30,38 +31,38 @@
         }
 
         .font-orbitron { font-family: 'Orbitron', sans-serif; }
-        .neon-text-cyan { text-shadow: 0 0 12px rgba(0,243,255,0.85), 0 0 28px rgba(0,243,255,0.45); }
-        .neon-text-pink { text-shadow: 0 0 12px rgba(255,0,127,0.85), 0 0 28px rgba(255,0,127,0.45); }
-        .neon-text-gold { text-shadow: 0 0 12px rgba(255,230,0,0.9), 0 0 24px rgba(255,230,0,0.5); }
-        .neon-text-green { text-shadow: 0 0 12px rgba(0,255,157,0.9), 0 0 24px rgba(0,255,157,0.5); }
+        .neon-text-cyan { text-shadow: 0 0 12px rgba(0, 243, 255, 0.85), 0 0 28px rgba(0, 243, 255, 0.45); }
+        .neon-text-pink { text-shadow: 0 0 12px rgba(255, 0, 127, 0.85), 0 0 28px rgba(255, 0, 127, 0.45); }
+        .neon-text-gold { text-shadow: 0 0 12px rgba(255, 215, 0, 0.9), 0 0 24px rgba(255, 215, 0, 0.5); }
+        .neon-text-green { text-shadow: 0 0 12px rgba(0, 255, 136, 0.9), 0 0 24px rgba(0, 255, 136, 0.5); }
 
         .arena-frame {
-            box-shadow: 0 0 30px rgba(0,243,255,0.22), inset 0 0 28px rgba(0,243,255,0.08);
-            border: 2px solid rgba(0,243,255,0.55);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.22), inset 0 0 28px rgba(0, 243, 255, 0.08);
+            border: 2px solid rgba(0, 243, 255, 0.55);
         }
 
         .btn-neon {
             background: linear-gradient(135deg, #00e5ff 0%, #0077ff 100%);
-            box-shadow: 0 0 20px rgba(0,243,255,0.55), inset 0 2px 0 rgba(255,255,255,0.45);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.45);
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-        .btn-neon:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 0 30px rgba(0,243,255,0.85); }
+        .btn-neon:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 0 30px rgba(0, 243, 255, 0.85); }
         .btn-neon:active { transform: translateY(1px) scale(0.97); }
 
         .btn-pink {
             background: linear-gradient(135deg, #ff007f 0%, #b026ff 100%);
-            box-shadow: 0 0 20px rgba(255,0,127,0.55), inset 0 2px 0 rgba(255,255,255,0.45);
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.45);
         }
         .btn-whatsapp {
             background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
-            box-shadow: 0 0 18px rgba(37,211,102,0.5), inset 0 2px 0 rgba(255,255,255,0.4);
+            box-shadow: 0 0 18px rgba(37, 211, 102, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.4);
         }
 
         .mode-btn-active {
-            background: rgba(0,243,255,0.2);
+            background: rgba(0, 243, 255, 0.2);
             border-color: #00f3ff !important;
             color: #ffffff !important;
-            box-shadow: 0 0 14px rgba(0,243,255,0.35);
+            box-shadow: 0 0 14px rgba(0, 243, 255, 0.35);
         }
 
         @keyframes pulse-banner {
@@ -83,6 +84,7 @@
 
     <!-- Üst HUD Paneli -->
     <header class="w-full max-w-4xl flex flex-wrap items-center justify-between gap-2 mb-2 z-10 px-1">
+        <!-- Logo -->
         <div class="flex items-center gap-2">
             <div class="w-3 h-3 rounded-full bg-[#00f3ff] shadow-[0_0_12px_#00f3ff] animate-pulse"></div>
             <h1 class="font-orbitron font-black text-base sm:text-xl tracking-wider text-white neon-text-cyan">
@@ -101,8 +103,9 @@
                 <div id="playerDots" class="flex items-center gap-1 mt-0.5"></div>
             </div>
 
+            <!-- TUR -->
             <div class="flex flex-col items-center px-2 border-x border-slate-700/80">
-                <span class="text-[8px] sm:text-[9px] font-orbitron text-yellow-300 uppercase">TUR</span>
+                <span class="text-[8px] sm:text-[9px] font-orbitron text-[#ffd700] uppercase">TUR</span>
                 <span id="roundEl" class="font-orbitron font-bold text-xs sm:text-sm text-white">1/5</span>
             </div>
 
@@ -116,9 +119,9 @@
             </div>
         </div>
 
-        <!-- Ses ve Menü Butonları -->
+        <!-- Galibiyet, Menü, Ses -->
         <div class="flex items-center gap-1.5">
-            <span id="statsMini" class="hidden sm:inline font-orbitron text-[10px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-2 py-1">
+            <span id="statsMini" class="hidden sm:inline font-orbitron text-[10px] text-[#00ff88] bg-[#00ff88]/10 border border-[#00ff88]/30 rounded-lg px-2 py-1">
                 GALİBİYET: 0
             </span>
             <button id="homeBtn" title="Ana Menü" class="px-2.5 py-2 rounded-xl bg-[#0d1226]/90 border border-slate-700 hover:border-cyan-400 text-xs font-orbitron text-slate-200 transition cursor-pointer">
@@ -146,29 +149,28 @@
         </div>
 
         <!-- Kritik Penaltı Uyarısı -->
-        <div id="criticalBanner" class="hidden pointer-events-none critical-pulse absolute top-14 left-1/2 -translate-x-1/2 px-5 py-1.5 rounded-full font-orbitron font-black text-xs sm:text-sm tracking-wider z-10 whitespace-nowrap border-2 shadow-lg">
+        <div id="criticalBanner" class="hidden pointer-events-none critical-pulse absolute top-14 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full font-orbitron font-black text-[11px] sm:text-sm tracking-wider z-10 whitespace-nowrap border-2 shadow-lg">
             🔥 ATARSAN KAZANIYORSUN!
         </div>
 
-        <!-- Başlangıç & Mod Seçim Ekranı -->
-        <div id="startScreen" class="absolute inset-0 bg-[#070711]/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-6 text-center z-20 overflow-y-auto">
+        <!-- Başlangıç & Mod Seçim Ekranı (Taşma yapmayan esnek düzen) -->
+        <div id="startScreen" class="absolute inset-0 bg-[#070711]/92 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-6 text-center z-20 overflow-y-auto">
             <h2 class="font-orbitron font-black text-3xl sm:text-5xl text-white neon-text-cyan mb-2">
                 NEON PENALTI
             </h2>
-            <p class="text-slate-300 text-xs sm:text-sm max-w-md mb-5">
-                6 bölgeden birini seç! Sırayla <span class="text-cyan-300 font-bold">şut çek</span> ve <span class="text-pink-400 font-bold">kaleye geç</span>.
-                Matematiksel erken bitiş ve kritik uyarılar aktif!
+            <p class="text-slate-300 text-xs sm:text-sm max-w-md mb-5 leading-relaxed">
+                6 bölgeden birini seç! Sırayla <span class="text-[#00f3ff] font-bold">şut çek</span> ve <span class="text-[#ff007f] font-bold">kaleye geç</span>. Matematiksel erken bitiş ve kritik uyarılar aktif!
             </p>
 
-            <!-- Mod Seçici -->
-            <div class="flex flex-wrap justify-center gap-2 mb-5">
-                <button id="modeDuel5Btn" class="mode-btn-active px-4 py-2 rounded-xl border border-slate-700 font-orbitron font-bold text-xs sm:text-sm text-slate-300 cursor-pointer transition">
+            <!-- Mod Seçici Butonlar (flex-wrap ile mobilde ve masaüstünde asla taşmaz) -->
+            <div class="w-full max-w-xl flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-5 px-2">
+                <button id="modeDuel5Btn" class="mode-btn-active flex-1 sm:flex-none min-w-[140px] px-3 sm:px-4 py-2.5 rounded-xl border border-slate-700 font-orbitron font-bold text-xs sm:text-sm text-slate-300 cursor-pointer transition">
                     🏆 5'li Seri Düello
                 </button>
-                <button id="modeEndlessBtn" class="px-4 py-2 rounded-xl border border-slate-700 font-orbitron font-bold text-xs sm:text-sm text-slate-300 cursor-pointer transition">
+                <button id="modeEndlessBtn" class="flex-1 sm:flex-none min-w-[140px] px-3 sm:px-4 py-2.5 rounded-xl border border-slate-700 font-orbitron font-bold text-xs sm:text-sm text-slate-300 cursor-pointer transition">
                     ♾️ Sonsuz Düello
                 </button>
-                <button id="modeOnlineBtn" class="px-4 py-2 rounded-xl border border-slate-700 font-orbitron font-bold text-xs sm:text-sm text-slate-300 cursor-pointer transition">
+                <button id="modeOnlineBtn" class="flex-1 sm:flex-none min-w-[140px] px-3 sm:px-4 py-2.5 rounded-xl border border-slate-700 font-orbitron font-bold text-xs sm:text-sm text-slate-300 cursor-pointer transition">
                     👥 Arkadaşla Oyna
                 </button>
             </div>
@@ -180,18 +182,18 @@
                 </button>
                 <div class="flex flex-wrap justify-center gap-2 mt-4 text-[10px] sm:text-xs text-slate-400">
                     <span class="px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700">🖱️ Kaleye Tıkla / Dokun</span>
-                    <span class="px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700">⌨️ 1–6 / Ok Tuşları</span>
+                    <span class="px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700">⌨️ 1–6 / QWEASD / Oklar</span>
                 </div>
             </div>
 
-            <!-- Online 2 Kişilik WhatsApp Paneli -->
+            <!-- PeerJS Online 2 Kişilik Panel -->
             <div id="onlinePanel" class="hidden w-full max-w-md bg-[#0d1226]/95 border border-cyan-500/40 rounded-2xl p-4 flex flex-col items-center gap-3">
                 <div class="flex flex-wrap items-center justify-center gap-2 w-full">
                     <button id="createRoomBtn" class="btn-neon px-5 py-2.5 rounded-xl font-orbitron font-bold text-xs sm:text-sm text-white cursor-pointer">
                         ➕ ODA KUR
                     </button>
                     <div class="flex items-center gap-1.5">
-                        <input id="joinCodeInput" type="text" maxlength="6" placeholder="KOD" class="w-24 text-center uppercase font-orbitron font-bold text-sm px-2.5 py-2 rounded-xl bg-[#070711] border border-slate-600 focus:border-cyan-400 outline-none text-white" />
+                        <input id="joinCodeInput" type="text" maxlength="5" placeholder="KOD" class="w-24 text-center uppercase font-orbitron font-bold text-sm px-2.5 py-2 rounded-xl bg-[#070711] border border-slate-600 focus:border-cyan-400 outline-none text-white tracking-widest" />
                         <button id="joinRoomBtn" class="btn-pink px-4 py-2.5 rounded-xl font-orbitron font-bold text-xs sm:text-sm text-white cursor-pointer">
                             KATIL
                         </button>
@@ -199,9 +201,9 @@
                 </div>
 
                 <!-- Oda Bilgisi ve WhatsApp Paylaşımı -->
-                <div id="roomInfoBox" class="hidden w-full bg-[#070711] border border-emerald-500/40 rounded-xl p-3 flex flex-col items-center gap-2">
+                <div id="roomInfoBox" class="hidden w-full bg-[#070711] border border-[#00ff88]/40 rounded-xl p-3 flex flex-col items-center gap-2">
                     <div class="text-[11px] text-slate-300">Oda Kodu:</div>
-                    <div id="roomCodeDisplay" class="font-orbitron font-black text-2xl tracking-[0.25em] text-[#ffe600] neon-text-gold">-----</div>
+                    <div id="roomCodeDisplay" class="font-orbitron font-black text-2xl tracking-[0.25em] text-[#ffd700] neon-text-gold">-----</div>
                     <div class="flex flex-wrap justify-center gap-2 mt-1">
                         <button id="whatsappShareBtn" class="btn-whatsapp px-4 py-2 rounded-xl font-orbitron font-bold text-xs text-white cursor-pointer">
                             💬 WhatsApp'tan Gönder
@@ -213,17 +215,17 @@
                 </div>
 
                 <div id="onlineStatusText" class="text-xs text-cyan-300 font-medium">
-                    Oda kurup WhatsApp'tan link at veya arkadaşının kodunu gir.
+                    Bağlantı hazır. Oda kur veya arkadaşının kodunu gir.
                 </div>
             </div>
         </div>
 
         <!-- Maç Sonu Overlay -->
         <div id="gameOverScreen" class="hidden absolute inset-0 bg-[#070711]/92 backdrop-blur-md flex flex-col items-center justify-center p-5 text-center z-20">
-            <h2 id="winnerTitle" class="font-orbitron font-black text-3xl sm:text-5xl text-[#00ff9d] neon-text-green mb-1">
+            <h2 id="winnerTitle" class="font-orbitron font-black text-3xl sm:text-5xl text-[#00ff88] neon-text-green mb-1">
                 KAZANDIN!
             </h2>
-            <p id="endReasonText" class="text-xs sm:text-sm text-yellow-300 font-orbitron mb-4">
+            <p id="endReasonText" class="text-xs sm:text-sm text-[#ffd700] font-orbitron mb-4">
                 RAKİBİN YETİŞME ŞANSI KALMADI!
             </p>
             <div class="flex items-center gap-6 bg-[#0d1226] border border-cyan-500/40 rounded-2xl px-8 py-4 mb-6">
@@ -254,909 +256,993 @@
         <span id="footerStatus" class="text-cyan-400 font-semibold">Hazır</span>
     </footer>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    <script>
+        (function () {
+            'use strict';
 
-        // === DOM Referansları ===
-        const canvas = document.getElementById('gameCanvas');
-        const ctx = canvas.getContext('2d');
+            // === DOM Referansları ===
+            const canvas = document.getElementById('gameCanvas');
+            const ctx = canvas ? canvas.getContext('2d') : null;
 
-        const playerScoreEl = document.getElementById('playerScoreEl');
-        const aiScoreEl = document.getElementById('aiScoreEl');
-        const playerDotsEl = document.getElementById('playerDots');
-        const aiDotsEl = document.getElementById('aiDots');
-        const roundEl = document.getElementById('roundEl');
-        const statsMini = document.getElementById('statsMini');
-        const opponentLabel = document.getElementById('opponentLabel');
-        const turnBadge = document.getElementById('turnBadge');
-        const criticalBanner = document.getElementById('criticalBanner');
-        const footerStatus = document.getElementById('footerStatus');
+            const playerScoreEl = document.getElementById('playerScoreEl');
+            const aiScoreEl = document.getElementById('aiScoreEl');
+            const playerDotsEl = document.getElementById('playerDots');
+            const aiDotsEl = document.getElementById('aiDots');
+            const roundEl = document.getElementById('roundEl');
+            const statsMini = document.getElementById('statsMini');
+            const opponentLabel = document.getElementById('opponentLabel');
+            const turnBadge = document.getElementById('turnBadge');
+            const criticalBanner = document.getElementById('criticalBanner');
+            const footerStatus = document.getElementById('footerStatus');
 
-        const startScreen = document.getElementById('startScreen');
-        const soloPanel = document.getElementById('soloPanel');
-        const onlinePanel = document.getElementById('onlinePanel');
-        const gameOverScreen = document.getElementById('gameOverScreen');
-        const winnerTitle = document.getElementById('winnerTitle');
-        const endReasonText = document.getElementById('endReasonText');
-        const finalPlayerScore = document.getElementById('finalPlayerScore');
-        const finalAiScore = document.getElementById('finalAiScore');
+            const startScreen = document.getElementById('startScreen');
+            const soloPanel = document.getElementById('soloPanel');
+            const onlinePanel = document.getElementById('onlinePanel');
+            const gameOverScreen = document.getElementById('gameOverScreen');
+            const winnerTitle = document.getElementById('winnerTitle');
+            const endReasonText = document.getElementById('endReasonText');
+            const finalPlayerScore = document.getElementById('finalPlayerScore');
+            const finalAiScore = document.getElementById('finalAiScore');
 
-        const modeDuel5Btn = document.getElementById('modeDuel5Btn');
-        const modeEndlessBtn = document.getElementById('modeEndlessBtn');
-        const modeOnlineBtn = document.getElementById('modeOnlineBtn');
-        const startBtn = document.getElementById('startBtn');
-        const replayBtn = document.getElementById('replayBtn');
-        const backMenuBtn = document.getElementById('backMenuBtn');
-        const homeBtn = document.getElementById('homeBtn');
-        const muteBtn = document.getElementById('muteBtn');
-        const soundOnIcon = document.getElementById('soundOnIcon');
-        const soundOffIcon = document.getElementById('soundOffIcon');
+            const modeDuel5Btn = document.getElementById('modeDuel5Btn');
+            const modeEndlessBtn = document.getElementById('modeEndlessBtn');
+            const modeOnlineBtn = document.getElementById('modeOnlineBtn');
+            const startBtn = document.getElementById('startBtn');
+            const replayBtn = document.getElementById('replayBtn');
+            const backMenuBtn = document.getElementById('backMenuBtn');
+            const homeBtn = document.getElementById('homeBtn');
+            const muteBtn = document.getElementById('muteBtn');
+            const soundOnIcon = document.getElementById('soundOnIcon');
+            const soundOffIcon = document.getElementById('soundOffIcon');
 
-        const createRoomBtn = document.getElementById('createRoomBtn');
-        const joinRoomBtn = document.getElementById('joinRoomBtn');
-        const joinCodeInput = document.getElementById('joinCodeInput');
-        const roomInfoBox = document.getElementById('roomInfoBox');
-        const roomCodeDisplay = document.getElementById('roomCodeDisplay');
-        const whatsappShareBtn = document.getElementById('whatsappShareBtn');
-        const copyCodeBtn = document.getElementById('copyCodeBtn');
-        const onlineStatusText = document.getElementById('onlineStatusText');
+            const createRoomBtn = document.getElementById('createRoomBtn');
+            const joinRoomBtn = document.getElementById('joinRoomBtn');
+            const joinCodeInput = document.getElementById('joinCodeInput');
+            const roomInfoBox = document.getElementById('roomInfoBox');
+            const roomCodeDisplay = document.getElementById('roomCodeDisplay');
+            const whatsappShareBtn = document.getElementById('whatsappShareBtn');
+            const copyCodeBtn = document.getElementById('copyCodeBtn');
+            const onlineStatusText = document.getElementById('onlineStatusText');
 
-        // === Web Audio API Sentetik Ses Efektleri ===
-        let audioCtx = null;
-        let isMuted = false;
+            // === Web Audio API Sentetik Ses Efektleri ===
+            let audioCtx = null;
+            let isMuted = false;
 
-        function ensureAudio() {
-            if (!audioCtx) {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (AudioCtx) audioCtx = new AudioCtx();
+            function ensureAudio() {
+                try {
+                    if (!audioCtx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtx) audioCtx = new AudioCtx();
+                    }
+                    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+                } catch (e) {}
             }
-            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-        }
 
-        function playTone(freq, type = 'sine', duration = 0.12, vol = 0.15, slideTo = null) {
-            if (isMuted || !audioCtx) return;
-            try {
-                const now = audioCtx.currentTime;
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, now);
-                if (slideTo !== null) osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
-                gain.gain.setValueAtTime(vol, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start(now);
-                osc.stop(now + duration);
-            } catch (e) {}
-        }
-
-        const sfx = {
-            kick: () => playTone(160, 'triangle', 0.12, 0.2, 55),
-            goal: () => {
-                playTone(523, 'triangle', 0.1, 0.16);
-                setTimeout(() => playTone(659, 'triangle', 0.1, 0.16), 90);
-                setTimeout(() => playTone(784, 'sine', 0.2, 0.18), 180);
-            },
-            save: () => {
-                playTone(260, 'sawtooth', 0.15, 0.15, 110);
-                setTimeout(() => playTone(140, 'square', 0.18, 0.12, 70), 90);
-            },
-            win: () => {
-                [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.18, 0.16), i * 100));
+            function playTone(freq, type, duration, vol, slideTo) {
+                if (isMuted || !audioCtx) return;
+                try {
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = type || 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    if (slideTo !== undefined && slideTo !== null) {
+                        osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+                    }
+                    gain.gain.setValueAtTime(vol || 0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + duration);
+                } catch (e) {}
             }
-        };
 
-        muteBtn.addEventListener('click', () => {
-            isMuted = !isMuted;
-            soundOnIcon.classList.toggle('hidden', isMuted);
-            soundOffIcon.classList.toggle('hidden', !isMuted);
-        });
-
-        // === İstatistikler (localStorage) ===
-        const WINS_KEY = 'neon_penalti_galibiyet';
-        let totalWins = 0;
-        try { totalWins = parseInt(localStorage.getItem(WINS_KEY) || '0', 10); } catch (e) {}
-
-        // === 6 Bölge Tanımları (3x2 Izgara) ===
-        const ZONES = [
-            { id: 0, label: 'SOL ÜST',   col: 0, row: 0 },
-            { id: 1, label: 'ORTA ÜST',  col: 1, row: 0 },
-            { id: 2, label: 'SAĞ ÜST',   col: 2, row: 0 },
-            { id: 3, label: 'SOL ALT',   col: 0, row: 1 },
-            { id: 4, label: 'ORTA ALT',  col: 1, row: 1 },
-            { id: 5, label: 'SAĞ ALT',   col: 2, row: 1 }
-        ];
-
-        // === Oyun Durumu ===
-        let gameMode = 'duel5'; // 'duel5' | 'endless' | 'online'
-        let phase = 'menu';     // 'menu' | 'choose' | 'animating' | 'gameover'
-        let role = 'attack';    // 'attack' (sen şut çekiyorsun) | 'defend' (sen kalecisin)
-
-        let playerScore = 0;
-        let aiScore = 0;
-        let playerShots = []; // true = gol, false = kaçırdı
-        let aiShots = [];
-        let roundNumber = 1;
-        let hoveredZone = -1;
-
-        // Animasyon Değişkenleri
-        let animProgress = 0;
-        let shotTargetZone = -1;
-        let keeperDiveZone = -1;
-        let aiSecretZone = -1;
-        let lastResultText = '';
-        let lastResultColor = '#00ff9d';
-        let particles = [];
-        let popups = [];
-
-        // Canvas Boyutları
-        let W = 800, H = 520;
-        let goalRect = { x: 140, y: 80, w: 520, h: 220 };
-        let lastTime = 0;
-
-        // === Online / Firebase Durumu ===
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'neon-penalti-app';
-        let db = null, auth = null, userId = null;
-        let onlineRoomCode = null;
-        let isHost = false;
-        let unsubRoom = null;
-        let onlineData = null;
-        let myOnlinePick = null;
-
-        async function initOnlineAuth() {
-            if (userId && db) return true;
-            try {
-                if (typeof __firebase_config === 'undefined') return false;
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                db = getFirestore(app);
-                auth = getAuth(app);
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
+            const sfx = {
+                click: () => playTone(620, 'sine', 0.05, 0.08, 780),
+                whistle: () => {
+                    playTone(1250, 'sine', 0.14, 0.08, 1380);
+                    setTimeout(() => playTone(1200, 'sine', 0.16, 0.08, 1100), 120);
+                },
+                kick: () => playTone(165, 'triangle', 0.12, 0.22, 52),
+                goal: () => {
+                    playTone(523, 'triangle', 0.1, 0.16);
+                    setTimeout(() => playTone(659, 'triangle', 0.1, 0.16), 90);
+                    setTimeout(() => playTone(784, 'sine', 0.22, 0.18), 180);
+                },
+                save: () => {
+                    playTone(250, 'sawtooth', 0.14, 0.15, 115);
+                    setTimeout(() => playTone(145, 'square', 0.18, 0.12, 70), 90);
+                },
+                win: () => {
+                    [523, 659, 784, 1046].forEach((f, i) => {
+                        setTimeout(() => playTone(f, 'triangle', 0.18, 0.16), i * 100);
+                    });
                 }
-                userId = auth.currentUser?.uid || null;
-                return !!userId;
-            } catch (e) {
-                console.warn('Online bağlantı kurulamadı:', e);
-                return false;
-            }
-        }
-
-        function getRoomDocRef(code) {
-            return doc(db, 'artifacts', appId, 'public', 'data', 'penalti_rooms', code);
-        }
-
-        function generateRoomCode() {
-            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-            let code = '';
-            for (let i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
-            return code;
-        }
-
-        // === Mod Seçimi ===
-        function setMode(mode) {
-            gameMode = mode;
-            modeDuel5Btn.classList.toggle('mode-btn-active', mode === 'duel5');
-            modeEndlessBtn.classList.toggle('mode-btn-active', mode === 'endless');
-            modeOnlineBtn.classList.toggle('mode-btn-active', mode === 'online');
-            soloPanel.classList.toggle('hidden', mode === 'online');
-            onlinePanel.classList.toggle('hidden', mode !== 'online');
-            opponentLabel.textContent = mode === 'online' ? 'ARKADAŞ' : 'RAKİP';
-        }
-
-        modeDuel5Btn.addEventListener('click', () => setMode('duel5'));
-        modeEndlessBtn.addEventListener('click', () => setMode('endless'));
-        modeOnlineBtn.addEventListener('click', () => setMode('online'));
-
-        // === Canvas Responsive Boyutlandırma ===
-        function resizeCanvas() {
-            const parent = canvas.parentElement;
-            const rect = parent.getBoundingClientRect();
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            W = rect.width;
-            H = rect.height;
-            canvas.width = W * dpr;
-            canvas.height = H * dpr;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-            const gw = Math.min(W * 0.86, 560);
-            const gh = Math.min(H * 0.48, 250);
-            goalRect = {
-                x: (W - gw) / 2,
-                y: Math.max(78, H * 0.19),
-                w: gw,
-                h: gh
             };
-        }
-        window.addEventListener('resize', resizeCanvas);
 
-        function getZoneRect(id) {
-            const z = ZONES[id];
-            const zw = goalRect.w / 3;
-            const zh = goalRect.h / 2;
-            return {
-                x: goalRect.x + z.col * zw,
-                y: goalRect.y + z.row * zh,
-                w: zw,
-                h: zh,
-                cx: goalRect.x + z.col * zw + zw / 2,
-                cy: goalRect.y + z.row * zh + zh / 2
-            };
-        }
-
-        function spawnParticles(x, y, color, count = 20) {
-            for (let i = 0; i < count; i++) {
-                const ang = Math.random() * Math.PI * 2;
-                const spd = Math.random() * 5 + 1.5;
-                particles.push({
-                    x, y,
-                    vx: Math.cos(ang) * spd,
-                    vy: Math.sin(ang) * spd,
-                    r: Math.random() * 4 + 1.5,
-                    color,
-                    alpha: 1,
-                    decay: 0.025
+            if (muteBtn) {
+                muteBtn.addEventListener('click', () => {
+                    isMuted = !isMuted;
+                    if (soundOnIcon) soundOnIcon.classList.toggle('hidden', isMuted);
+                    if (soundOffIcon) soundOffIcon.classList.toggle('hidden', !isMuted);
                 });
             }
-        }
 
-        function spawnPopup(x, y, text, color) {
-            popups.push({ x, y, text, color, alpha: 1, vy: -1.4 });
-        }
+            // === localStorage Galibiyet Kaydı ===
+            const WINS_KEY = 'neon_penalti_wins';
+            let totalWins = 0;
+            try {
+                totalWins = parseInt(localStorage.getItem(WINS_KEY) || '0', 10) || 0;
+            } catch (e) { totalWins = 0; }
 
-        // === Kritik Penaltı Uyarısı Hesaplama ===
-        function updateCriticalBanner() {
-            if (phase !== 'choose' || gameMode === 'endless') {
-                criticalBanner.classList.add('hidden');
-                return;
+            // === 6 Bölge Tanımları (3x2 Izgara) ===
+            const ZONES = [
+                { id: 0, label: 'SOL ÜST',   col: 0, row: 0 },
+                { id: 1, label: 'ORTA ÜST',  col: 1, row: 0 },
+                { id: 2, label: 'SAĞ ÜST',   col: 2, row: 0 },
+                { id: 3, label: 'SOL ALT',   col: 0, row: 1 },
+                { id: 4, label: 'ORTA ALT',  col: 1, row: 1 },
+                { id: 5, label: 'SAĞ ALT',   col: 2, row: 1 }
+            ];
+
+            // === Oyun Durumu ===
+            let gameMode = 'duel5'; // 'duel5' | 'endless' | 'online'
+            let phase = 'menu';     // 'menu' | 'choose' | 'animating' | 'gameover'
+            let role = 'attack';    // 'attack' | 'defend'
+
+            let playerScore = 0;
+            let aiScore = 0;
+            let playerShots = [];
+            let aiShots = [];
+            let roundNumber = 1;
+            let hoveredZone = 1;
+            let selectedKeyZone = 1;
+
+            // Animasyon
+            let animProgress = 0;
+            let shotTargetZone = -1;
+            let keeperDiveZone = -1;
+            let aiSecretZone = -1;
+            let ballTrail = [];
+            let particles = [];
+            let popups = [];
+
+            // Canvas
+            let W = 800, H = 520;
+            let goalRect = { x: 140, y: 80, w: 520, h: 220 };
+            let lastTime = 0;
+
+            // === PeerJS Online 2 Kişilik Durum ===
+            let peer = null;
+            let conn = null;
+            let roomCode = null;
+            let isHost = false;
+            let myPick = null;
+            let oppPick = null;
+
+            function generateCode() {
+                const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                let c = '';
+                for (let i = 0; i < 5; i++) c += chars[Math.floor(Math.random() * chars.length)];
+                return c;
             }
-            const pTaken = playerShots.length;
-            const aTaken = aiShots.length;
-            const pRem = Math.max(0, 5 - pTaken);
-            const aRem = Math.max(0, 5 - aTaken);
 
-            let msg = '';
-            let cls = 'bg-yellow-500/20 border-yellow-400 text-yellow-200';
+            function cleanupPeer() {
+                try { if (conn) { conn.close(); conn = null; } } catch (e) {}
+                try { if (peer) { peer.destroy(); peer = null; } } catch (e) {}
+                myPick = null;
+                oppPick = null;
+            }
 
-            if (pTaken >= 5 && aTaken >= 5) {
-                // Altın Gol (Sudden Death)
+            function setOnlineStatus(text, isError) {
+                if (!onlineStatusText) return;
+                onlineStatusText.textContent = text;
+                onlineStatusText.className = isError
+                    ? 'text-xs text-[#ff007f] font-semibold'
+                    : 'text-xs text-cyan-300 font-medium';
+            }
+
+            function bindConnection(connection) {
+                conn = connection;
+                conn.on('open', () => {
+                    setOnlineStatus('Bağlandı! Maç başlıyor...', false);
+                    sfx.whistle();
+                    setTimeout(() => {
+                        startOnlineMatch();
+                    }, 500);
+                });
+
+                conn.on('data', (data) => {
+                    if (!data || typeof data !== 'object') return;
+                    if (data.type === 'pick' && typeof data.zone === 'number') {
+                        oppPick = data.zone;
+                        tryResolveOnlineKick();
+                    } else if (data.type === 'rematch') {
+                        startOnlineMatch();
+                    }
+                });
+
+                conn.on('close', () => {
+                    setOnlineStatus('Rakip bağlantıyı kapattı.', true);
+                    if (footerStatus) footerStatus.textContent = 'Bağlantı koptu';
+                });
+
+                conn.on('error', () => {
+                    setOnlineStatus('Bağlantı hatası oluştu.', true);
+                });
+            }
+
+            function createOnlineRoom() {
+                ensureAudio();
+                sfx.click();
+                if (typeof Peer === 'undefined') {
+                    setOnlineStatus('PeerJS yüklenemedi. İnternet bağlantını kontrol et.', true);
+                    return;
+                }
+                cleanupPeer();
+                roomCode = generateCode();
+                isHost = true;
+                setOnlineStatus('Oda oluşturuluyor...', false);
+
+                try {
+                    peer = new Peer('neon-penalti-' + roomCode);
+                } catch (e) {
+                    setOnlineStatus('Oda başlatılamadı.', true);
+                    return;
+                }
+
+                peer.on('open', () => {
+                    if (roomCodeDisplay) roomCodeDisplay.textContent = roomCode;
+                    if (roomInfoBox) roomInfoBox.classList.remove('hidden');
+                    setOnlineStatus('Oda kuruldu! Arkadaşının bağlanması bekleniyor...', false);
+                });
+
+                peer.on('connection', (incomingConn) => {
+                    if (conn && conn.open) {
+                        incomingConn.close();
+                        return;
+                    }
+                    bindConnection(incomingConn);
+                });
+
+                peer.on('error', (err) => {
+                    if (err && err.type === 'unavailable-id') {
+                        createOnlineRoom();
+                    } else {
+                        setOnlineStatus('Bağlantı hatası. Tekrar dene.', true);
+                    }
+                });
+            }
+
+            function joinOnlineRoom(codeInputVal) {
+                ensureAudio();
+                sfx.click();
+                const code = (codeInputVal || '').trim().toUpperCase();
+                if (code.length < 4) {
+                    setOnlineStatus('Lütfen geçerli bir oda kodu gir!', true);
+                    return;
+                }
+                if (typeof Peer === 'undefined') {
+                    setOnlineStatus('PeerJS yüklenemedi. İnternet bağlantını kontrol et.', true);
+                    return;
+                }
+                cleanupPeer();
+                roomCode = code;
+                isHost = false;
+                if (roomCodeDisplay) roomCodeDisplay.textContent = roomCode;
+                setOnlineStatus('Odaya bağlanılıyor: ' + roomCode + '...', false);
+
+                try {
+                    peer = new Peer();
+                } catch (e) {
+                    setOnlineStatus('Bağlantı başlatılamadı.', true);
+                    return;
+                }
+
+                peer.on('open', () => {
+                    const c = peer.connect('neon-penalti-' + roomCode, { reliable: true });
+                    bindConnection(c);
+                });
+
+                peer.on('error', () => {
+                    setOnlineStatus('Oda bulunamadı veya bağlantı kurulamadı.', true);
+                });
+            }
+
+            function startOnlineMatch() {
+                playerScore = 0;
+                aiScore = 0;
+                playerShots = [];
+                aiShots = [];
+                roundNumber = 1;
+                role = isHost ? 'attack' : 'defend';
+                myPick = null;
+                oppPick = null;
+                particles = [];
+                popups = [];
+                ballTrail = [];
+                phase = 'choose';
+
+                if (startScreen) startScreen.classList.add('hidden');
+                if (gameOverScreen) gameOverScreen.classList.add('hidden');
+                if (footerStatus) footerStatus.textContent = 'Canlı Oda: ' + (roomCode || '');
+                updateHUD();
+            }
+
+            function tryResolveOnlineKick() {
+                if (phase !== 'choose' || myPick === null || oppPick === null) return;
+                const localPick = myPick;
+                const remotePick = oppPick;
+                myPick = null;
+                oppPick = null;
+
                 if (role === 'attack') {
-                    if (playerScore < aiScore) {
-                        msg = '⚠️ KAÇIRIRSAN KAYBEDİYORSUN!';
-                        cls = 'bg-red-500/25 border-red-400 text-red-200';
+                    resolveKick(localPick, remotePick, true);
+                } else {
+                    resolveKick(remotePick, localPick, false);
+                }
+            }
+
+            // === Mod Seçimi ===
+            function setMode(mode) {
+                gameMode = mode;
+                sfx.click();
+                if (modeDuel5Btn) modeDuel5Btn.classList.toggle('mode-btn-active', mode === 'duel5');
+                if (modeEndlessBtn) modeEndlessBtn.classList.toggle('mode-btn-active', mode === 'endless');
+                if (modeOnlineBtn) modeOnlineBtn.classList.toggle('mode-btn-active', mode === 'online');
+                if (soloPanel) soloPanel.classList.toggle('hidden', mode === 'online');
+                if (onlinePanel) onlinePanel.classList.toggle('hidden', mode !== 'online');
+                if (opponentLabel) opponentLabel.textContent = mode === 'online' ? 'ARKADAŞ' : 'RAKİP';
+            }
+
+            if (modeDuel5Btn) modeDuel5Btn.addEventListener('click', () => setMode('duel5'));
+            if (modeEndlessBtn) modeEndlessBtn.addEventListener('click', () => setMode('endless'));
+            if (modeOnlineBtn) modeOnlineBtn.addEventListener('click', () => setMode('online'));
+            if (createRoomBtn) createRoomBtn.addEventListener('click', createOnlineRoom);
+            if (joinRoomBtn) joinRoomBtn.addEventListener('click', () => joinOnlineRoom(joinCodeInput ? joinCodeInput.value : ''));
+
+            if (whatsappShareBtn) {
+                whatsappShareBtn.addEventListener('click', () => {
+                    if (!roomCode) return;
+                    const baseUrl = window.location.href.split('?')[0].split('#')[0];
+                    const joinUrl = `${baseUrl}?oda=${roomCode}`;
+                    const shareText = `⚽ NEON PENALTI'da bana karşı oyna!\nOda Kodu: ${roomCode}\nHemen katıl: ${joinUrl}`;
+                    window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
+                });
+            }
+
+            if (copyCodeBtn) {
+                copyCodeBtn.addEventListener('click', () => {
+                    if (!roomCode) return;
+                    const baseUrl = window.location.href.split('?')[0].split('#')[0];
+                    const joinUrl = `${baseUrl}?oda=${roomCode}`;
+                    const ta = document.createElement('textarea');
+                    ta.value = joinUrl;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); } catch (e) {}
+                    document.body.removeChild(ta);
+                    copyCodeBtn.textContent = '✅ Link Kopyalandı';
+                    setTimeout(() => { copyCodeBtn.textContent = '📋 Kopyala'; }, 1500);
+                });
+            }
+
+            // === Canvas Boyutlandırma ===
+            function resizeCanvas() {
+                if (!canvas || !ctx || !canvas.parentElement) return;
+                const rect = canvas.parentElement.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                W = rect.width;
+                H = rect.height;
+                canvas.width = W * dpr;
+                canvas.height = H * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const gw = Math.min(W * 0.86, 560);
+                const gh = Math.min(H * 0.48, 250);
+                goalRect = {
+                    x: (W - gw) / 2,
+                    y: Math.max(82, H * 0.2),
+                    w: gw,
+                    h: gh
+                };
+            }
+            window.addEventListener('resize', resizeCanvas);
+
+            function getZoneRect(id) {
+                const z = ZONES[id];
+                const zw = goalRect.w / 3;
+                const zh = goalRect.h / 2;
+                return {
+                    x: goalRect.x + z.col * zw,
+                    y: goalRect.y + z.row * zh,
+                    w: zw,
+                    h: zh,
+                    cx: goalRect.x + z.col * zw + zw / 2,
+                    cy: goalRect.y + z.row * zh + zh / 2
+                };
+            }
+
+            function spawnParticles(x, y, color, count) {
+                for (let i = 0; i < count; i++) {
+                    const ang = Math.random() * Math.PI * 2;
+                    const spd = Math.random() * 5 + 1.5;
+                    particles.push({
+                        x, y,
+                        vx: Math.cos(ang) * spd,
+                        vy: Math.sin(ang) * spd,
+                        r: Math.random() * 4 + 1.5,
+                        color,
+                        alpha: 1,
+                        decay: 0.025
+                    });
+                }
+            }
+
+            function spawnPopup(x, y, text, color) {
+                popups.push({ x, y, text, color, alpha: 1, vy: -1.35 });
+            }
+
+            // === Kritik Penaltı Uyarısı ===
+            function updateCriticalBanner() {
+                if (!criticalBanner) return;
+                if (phase !== 'choose' || gameMode === 'endless') {
+                    criticalBanner.classList.add('hidden');
+                    return;
+                }
+                const pTaken = playerShots.length;
+                const aTaken = aiShots.length;
+                const pRem = Math.max(0, 5 - pTaken);
+                const aRem = Math.max(0, 5 - aTaken);
+
+                let msg = '';
+                let cls = 'bg-yellow-500/20 border-[#ffd700] text-[#ffd700]';
+
+                if (pTaken >= 5 && aTaken >= 5) {
+                    if (role === 'attack') {
+                        if (playerScore < aiScore) {
+                            msg = '⚠️ KAÇIRIRSAN KAYBEDİYORSUN!';
+                            cls = 'bg-red-500/25 border-red-400 text-red-200';
+                        } else {
+                            msg = '⚡ ALTIN GOL VURUŞU!';
+                        }
                     } else {
-                        msg = '⚡ ALTIN GOL VURUŞU!';
+                        if (aiScore < playerScore) {
+                            msg = '🧤 TUTARSAN KAZANIYORSUN!';
+                            cls = 'bg-[#00ff88]/20 border-[#00ff88] text-[#00ff88]';
+                        } else {
+                            msg = '⚠️ YERSEN KAYBEDİYORSUN!';
+                            cls = 'bg-red-500/25 border-red-400 text-red-200';
+                        }
                     }
                 } else {
-                    if (aiScore < playerScore) {
-                        msg = '🧤 TUTARSAN KAZANIYORSUN!';
-                        cls = 'bg-emerald-500/25 border-emerald-400 text-emerald-200';
+                    if (role === 'attack') {
+                        if (playerScore + 1 > aiScore + aRem) {
+                            msg = '🔥 ATARSAN KAZANIYORSUN!';
+                            cls = 'bg-[#00ff88]/20 border-[#00ff88] text-[#00ff88]';
+                        } else if (aiScore > playerScore + (pRem - 1)) {
+                            msg = '⚠️ KAÇIRIRSAN KAYBEDİYORSUN!';
+                            cls = 'bg-red-500/25 border-red-400 text-red-200';
+                        } else if (pTaken === 4 && aiScore === playerScore + 1 && aTaken === 5) {
+                            msg = '⚡ ATARSAN UZATMALARA GİDER!';
+                        }
                     } else {
-                        msg = '⚠️ YERSEN KAYBEDİYORSUN!';
-                        cls = 'bg-red-500/25 border-red-400 text-red-200';
+                        if (playerScore > aiScore + (aRem - 1)) {
+                            msg = '🧤 TUTARSAN KAZANIYORSUN!';
+                            cls = 'bg-[#00ff88]/20 border-[#00ff88] text-[#00ff88]';
+                        } else if (aiScore + 1 > playerScore + pRem) {
+                            msg = '⚠️ YERSEN KAYBEDİYORSUN!';
+                            cls = 'bg-red-500/25 border-red-400 text-red-200';
+                        } else if (aTaken === 4 && playerScore === aiScore + 1 && pTaken === 5) {
+                            msg = '⚡ TUTARSAN MAÇ SÜRER!';
+                        }
                     }
                 }
-            } else {
-                if (role === 'attack') {
-                    // Atarsak rakip kalan şutlarıyla yetişemiyor mu?
-                    if (playerScore + 1 > aiScore + aRem) {
-                        msg = '🔥 ATARSAN KAZANIYORSUN!';
-                        cls = 'bg-emerald-500/25 border-emerald-400 text-emerald-200';
-                    }
-                    // Kaçırırsak biz kalan şutlarımızla yetişemiyor muyuz?
-                    else if (aiScore > playerScore + (pRem - 1)) {
-                        msg = '⚠️ KAÇIRIRSAN KAYBEDİYORSUN!';
-                        cls = 'bg-red-500/25 border-red-400 text-red-200';
-                    }
+
+                if (msg) {
+                    criticalBanner.textContent = msg;
+                    criticalBanner.className = `pointer-events-none critical-pulse absolute top-14 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full font-orbitron font-black text-[11px] sm:text-sm tracking-wider z-10 whitespace-nowrap border-2 shadow-lg ${cls}`;
                 } else {
-                    // Tutarsak rakip kalan şutlarıyla yetişemiyor mu?
-                    if (playerScore > aiScore + (aRem - 1)) {
-                        msg = '🧤 TUTARSAN KAZANIYORSUN!';
-                        cls = 'bg-emerald-500/25 border-emerald-400 text-emerald-200';
-                    }
-                    // Yersek biz kalan şutlarımızla yetişemiyor muyuz?
-                    else if (aiScore + 1 > playerScore + pRem) {
-                        msg = '⚠️ YERSEN KAYBEDİYORSUN!';
-                        cls = 'bg-red-500/25 border-red-400 text-red-200';
-                    }
+                    criticalBanner.classList.add('hidden');
                 }
             }
 
-            if (msg) {
-                criticalBanner.textContent = msg;
-                criticalBanner.className = `pointer-events-none critical-pulse absolute top-14 left-1/2 -translate-x-1/2 px-5 py-1.5 rounded-full font-orbitron font-black text-xs sm:text-sm tracking-wider z-10 whitespace-nowrap border-2 shadow-lg ${cls}`;
-            } else {
-                criticalBanner.classList.add('hidden');
-            }
-        }
+            // === HUD Güncelleme ===
+            function updateHUD() {
+                if (playerScoreEl) playerScoreEl.textContent = playerScore;
+                if (aiScoreEl) aiScoreEl.textContent = aiScore;
+                if (statsMini) statsMini.textContent = 'GALİBİYET: ' + totalWins;
 
-        // === HUD Güncelleme ===
-        function updateHUD() {
-            playerScoreEl.textContent = playerScore;
-            aiScoreEl.textContent = aiScore;
-            statsMini.textContent = `GALİBİYET: ${totalWins}`;
-
-            const maxShown = 5;
-            if (gameMode === 'endless') {
-                roundEl.textContent = `${roundNumber}`;
-            } else {
-                roundEl.textContent = (playerShots.length >= 5 && aiShots.length >= 5) ? 'AG' : `${Math.min(5, roundNumber)}/5`;
-            }
-
-            const renderDots = (arr, el) => {
-                let html = '';
-                const startIdx = Math.max(0, arr.length - maxShown);
-                for (let i = 0; i < maxShown; i++) {
-                    const idx = startIdx + i;
-                    if (idx < arr.length) {
-                        html += arr[idx]
-                            ? '<span class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-[#00ff9d] shadow-[0_0_8px_#00ff9d]"></span>'
-                            : '<span class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-[#ff007f]/30 border border-[#ff007f] text-[8px] flex items-center justify-center text-[#ff007f] font-black">✕</span>';
+                if (roundEl) {
+                    if (gameMode === 'endless') {
+                        roundEl.textContent = String(roundNumber);
                     } else {
-                        html += '<span class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full border border-slate-600/80"></span>';
+                        roundEl.textContent = (playerShots.length >= 5 && aiShots.length >= 5) ? 'UZATMA' : (Math.min(5, roundNumber) + '/5');
                     }
                 }
-                el.innerHTML = html;
-            };
 
-            renderDots(playerShots, playerDotsEl);
-            renderDots(aiShots, aiDotsEl);
+                const renderDots = (arr, el) => {
+                    if (!el) return;
+                    let html = '';
+                    const maxShown = 5;
+                    const startIdx = Math.max(0, arr.length - maxShown);
+                    for (let i = 0; i < maxShown; i++) {
+                        const idx = startIdx + i;
+                        if (idx < arr.length) {
+                            html += arr[idx]
+                                ? '<span class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-[#00ff88] shadow-[0_0_8px_#00ff88]"></span>'
+                                : '<span class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-[#ff007f]/30 border border-[#ff007f] text-[8px] flex items-center justify-center text-[#ff007f] font-black">✕</span>';
+                        } else {
+                            html += '<span class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full border border-slate-600/80"></span>';
+                        }
+                    }
+                    el.innerHTML = html;
+                };
 
-            if (phase === 'choose') {
-                turnBadge.classList.remove('hidden');
-                if (gameMode === 'online' && myOnlinePick !== null) {
-                    turnBadge.textContent = '⏳ ARKADAŞIN SEÇİM YAPIYOR...';
+                renderDots(playerShots, playerDotsEl);
+                renderDots(aiShots, aiDotsEl);
+
+                if (turnBadge) {
+                    if (phase === 'choose') {
+                        turnBadge.classList.remove('hidden');
+                        if (gameMode === 'online' && myPick !== null) {
+                            turnBadge.textContent = '⏳ Rakip bekleniyor...';
+                        } else {
+                            turnBadge.textContent = role === 'attack' ? '⚽ SIRA SENDE: ŞUT ÇEK' : '🧤 SIRA SENDE: KALE SENDE';
+                        }
+                    } else {
+                        turnBadge.classList.add('hidden');
+                    }
+                }
+
+                updateCriticalBanner();
+            }
+
+            // === Matematiksel Erken Bitiş (Kapanma Kuralı) ===
+            function checkMatchEnd() {
+                if (gameMode === 'endless') return null;
+
+                const pTaken = playerShots.length;
+                const aTaken = aiShots.length;
+                const pRem = Math.max(0, 5 - pTaken);
+                const aRem = Math.max(0, 5 - aTaken);
+
+                if (pTaken <= 5 && aTaken <= 5) {
+                    if (playerScore > aiScore + aRem) {
+                        return { winner: 'player', reason: (pRem > 0 || aRem > 0) ? 'RAKİBİN YETİŞME ŞANSI KALMADI!' : "5'Lİ SERİ DÜELLO ZAFERİ!" };
+                    }
+                    if (aiScore > playerScore + pRem) {
+                        return { winner: 'ai', reason: (pRem > 0 || aRem > 0) ? 'MATEMATİKSEL OLARAK YETİŞME ŞANSI KALMADI!' : "RAKİP 5'Lİ SERİYİ KAZANDI!" };
+                    }
+                }
+
+                if (pTaken >= 5 && aTaken >= 5 && pTaken === aTaken) {
+                    if (playerScore > aiScore) return { winner: 'player', reason: 'ALTIN GOL İLE KAZANDIN!' };
+                    if (aiScore > playerScore) return { winner: 'ai', reason: 'RAKİP ALTIN GOL İLE KAZANDI!' };
+                }
+
+                return null;
+            }
+
+            function finishMatch(winner, reason) {
+                phase = 'gameover';
+                if (criticalBanner) criticalBanner.classList.add('hidden');
+                if (turnBadge) turnBadge.classList.add('hidden');
+                if (finalPlayerScore) finalPlayerScore.textContent = playerScore;
+                if (finalAiScore) finalAiScore.textContent = aiScore;
+                if (endReasonText) endReasonText.textContent = reason;
+
+                if (winner === 'player') {
+                    totalWins++;
+                    try { localStorage.setItem(WINS_KEY, String(totalWins)); } catch (e) {}
+                    if (winnerTitle) {
+                        winnerTitle.textContent = 'KAZANDIN!';
+                        winnerTitle.className = 'font-orbitron font-black text-3xl sm:text-5xl text-[#00ff88] neon-text-green mb-1';
+                    }
+                    sfx.win();
                 } else {
-                    turnBadge.textContent = role === 'attack' ? '⚽ SIRA SENDE: ŞUT ÇEK' : '🧤 SIRA SENDE: KALE SENDE';
+                    if (winnerTitle) {
+                        winnerTitle.textContent = 'KAYBETTİN';
+                        winnerTitle.className = 'font-orbitron font-black text-3xl sm:text-5xl text-[#ff007f] neon-text-pink mb-1';
+                    }
+                    sfx.save();
                 }
-            } else {
-                turnBadge.classList.add('hidden');
+
+                updateHUD();
+                if (gameOverScreen) gameOverScreen.classList.remove('hidden');
             }
 
-            updateCriticalBanner();
-        }
+            function startSoloGame() {
+                ensureAudio();
+                sfx.whistle();
+                playerScore = 0;
+                aiScore = 0;
+                playerShots = [];
+                aiShots = [];
+                roundNumber = 1;
+                role = 'attack';
+                aiSecretZone = Math.floor(Math.random() * 6);
+                particles = [];
+                popups = [];
+                ballTrail = [];
+                phase = 'choose';
 
-        // === Matematiksel Erken Bitiş Kontrolü ===
-        function checkMatchEnd() {
-            if (gameMode === 'endless') return null;
-
-            const pTaken = playerShots.length;
-            const aTaken = aiShots.length;
-            const pRem = Math.max(0, 5 - pTaken);
-            const aRem = Math.max(0, 5 - aTaken);
-
-            // Normal 5'li seri içinde erken kapanma
-            if (pTaken <= 5 && aTaken <= 5) {
-                if (playerScore > aiScore + aRem) {
-                    return { winner: 'player', reason: pRem > 0 || aRem > 0 ? 'RAKİBİN YETİŞME ŞANSI KALMADI!' : '5\'Lİ SERİ DÜELLO ZAFERİ!' };
-                }
-                if (aiScore > playerScore + pRem) {
-                    return { winner: 'ai', reason: pRem > 0 || aRem > 0 ? 'MATEMATİKSEL OLARAK YETİŞME ŞANSI KALMADI!' : 'RAKİP 5\'Lİ SERİYİ KAZANDI!' };
-                }
+                if (startScreen) startScreen.classList.add('hidden');
+                if (gameOverScreen) gameOverScreen.classList.add('hidden');
+                if (footerStatus) footerStatus.textContent = 'Rakip gizlice köşe seçti!';
+                updateHUD();
             }
 
-            // Altın Gol (Sudden Death) kontrolü
-            if (pTaken >= 5 && aTaken >= 5 && pTaken === aTaken) {
-                if (playerScore > aiScore) return { winner: 'player', reason: 'ALTIN GOL İLE KAZANDIN!' };
-                if (aiScore > playerScore) return { winner: 'ai', reason: 'RAKİP ALTIN GOL İLE KAZANDI!' };
-            }
+            function resolveKick(shooterZone, keeperZone, shooterIsPlayer) {
+                shotTargetZone = shooterZone;
+                keeperDiveZone = keeperZone;
+                animProgress = 0;
+                ballTrail = [];
+                phase = 'animating';
+                sfx.kick();
 
-            return null;
-        }
+                const isGoal = shooterZone !== keeperZone;
+                const zRect = getZoneRect(shooterZone);
+                const oppositeSide = (ZONES[shooterZone].col === 0 && ZONES[keeperZone].col === 2) ||
+                                     (ZONES[shooterZone].col === 2 && ZONES[keeperZone].col === 0);
 
-        function finishMatch(winner, reason) {
-            phase = 'gameover';
-            criticalBanner.classList.add('hidden');
-            turnBadge.classList.add('hidden');
+                let text = '';
+                let color = '#00ff88';
 
-            finalPlayerScore.textContent = playerScore;
-            finalAiScore.textContent = aiScore;
-            endReasonText.textContent = reason;
-
-            if (winner === 'player') {
-                totalWins++;
-                try { localStorage.setItem(WINS_KEY, String(totalWins)); } catch (e) {}
-                winnerTitle.textContent = 'KAZANDIN!';
-                winnerTitle.className = 'font-orbitron font-black text-3xl sm:text-5xl text-[#00ff9d] neon-text-green mb-1';
-                sfx.win();
-            } else {
-                winnerTitle.textContent = 'KAYBETTİN';
-                winnerTitle.className = 'font-orbitron font-black text-3xl sm:text-5xl text-[#ff007f] neon-text-pink mb-1';
-                sfx.save();
-            }
-
-            updateHUD();
-            gameOverScreen.classList.remove('hidden');
-        }
-
-        // === Solo Oyunu Başlat ===
-        function startSoloGame() {
-            ensureAudio();
-            playerScore = 0;
-            aiScore = 0;
-            playerShots = [];
-            aiShots = [];
-            roundNumber = 1;
-            role = 'attack';
-            aiSecretZone = Math.floor(Math.random() * 6);
-            particles = [];
-            popups = [];
-            phase = 'choose';
-
-            startScreen.classList.add('hidden');
-            gameOverScreen.classList.add('hidden');
-            footerStatus.textContent = 'Rakip gizlice köşe seçti!';
-            updateHUD();
-        }
-
-        // === Şut / Kurtarış Çözümle ===
-        function resolveKick(shooterZone, keeperZone, shooterIsPlayer) {
-            shotTargetZone = shooterZone;
-            keeperDiveZone = keeperZone;
-            animProgress = 0;
-            phase = 'animating';
-            sfx.kick();
-
-            const isGoal = shooterZone !== keeperZone;
-            const zRect = getZoneRect(shooterZone);
-            const oppositeSide = (ZONES[shooterZone].col === 0 && ZONES[keeperZone].col === 2) ||
-                                 (ZONES[shooterZone].col === 2 && ZONES[keeperZone].col === 0);
-
-            if (shooterIsPlayer) {
-                playerShots.push(isGoal);
-                if (isGoal) {
-                    playerScore++;
-                    lastResultText = oppositeSide ? 'TERS KÖŞE! GOL!' : 'GOL!';
-                    lastResultColor = oppositeSide ? '#ffe600' : '#00ff9d';
+                if (shooterIsPlayer) {
+                    playerShots.push(isGoal);
+                    if (isGoal) {
+                        playerScore++;
+                        text = oppositeSide ? 'TERS KÖŞE! GOL!' : 'GOL!';
+                        color = oppositeSide ? '#ffd700' : '#00ff88';
+                    } else {
+                        text = 'KURTARIŞ!';
+                        color = '#ff007f';
+                    }
                 } else {
-                    lastResultText = 'KURTARDI!';
-                    lastResultColor = '#ff007f';
+                    aiShots.push(isGoal);
+                    if (isGoal) {
+                        aiScore++;
+                        text = 'GOL YEDİN!';
+                        color = '#ff007f';
+                    } else {
+                        text = 'KURTARDIN! 🧤';
+                        color = '#00f3ff';
+                    }
                 }
-            } else {
-                aiShots.push(isGoal);
-                if (isGoal) {
-                    aiScore++;
-                    lastResultText = 'GOL YEDİN!';
-                    lastResultColor = '#ff007f';
-                } else {
-                    lastResultText = 'KURTARDIN! 🧤';
-                    lastResultColor = '#00f3ff';
-                }
+
+                setTimeout(() => {
+                    if (isGoal) sfx.goal(); else sfx.save();
+                    spawnParticles(zRect.cx, zRect.cy, color, oppositeSide && isGoal ? 32 : 20);
+                    spawnPopup(zRect.cx, zRect.cy - 12, text, color);
+                }, 340);
+
+                updateHUD();
+
+                setTimeout(() => {
+                    const res = checkMatchEnd();
+                    if (res) {
+                        finishMatch(res.winner, res.reason);
+                        return;
+                    }
+
+                    if (role === 'attack') {
+                        role = 'defend';
+                    } else {
+                        role = 'attack';
+                        roundNumber++;
+                    }
+
+                    if (gameMode !== 'online') {
+                        aiSecretZone = Math.floor(Math.random() * 6);
+                    }
+
+                    phase = 'choose';
+                    updateHUD();
+                }, 1350);
             }
 
-            setTimeout(() => {
-                if (isGoal) sfx.goal(); else sfx.save();
-                spawnParticles(zRect.cx, zRect.cy, lastResultColor, oppositeSide && isGoal ? 32 : 20);
-                spawnPopup(zRect.cx, zRect.cy - 12, lastResultText, lastResultColor);
-            }, 340);
+            function pickZone(zoneId) {
+                if (phase !== 'choose') return;
+                ensureAudio();
 
-            updateHUD();
-
-            setTimeout(() => {
-                const res = checkMatchEnd();
-                if (res) {
-                    finishMatch(res.winner, res.reason);
+                if (gameMode === 'online') {
+                    if (!conn || !conn.open || myPick !== null) return;
+                    myPick = zoneId;
+                    sfx.click();
+                    try {
+                        conn.send({ type: 'pick', zone: zoneId });
+                    } catch (e) {}
+                    updateHUD();
+                    tryResolveOnlineKick();
                     return;
                 }
 
                 if (role === 'attack') {
-                    role = 'defend';
+                    resolveKick(zoneId, aiSecretZone, true);
                 } else {
-                    role = 'attack';
-                    roundNumber++;
+                    resolveKick(aiSecretZone, zoneId, false);
                 }
-
-                if (gameMode === 'online') {
-                    myOnlinePick = null;
-                } else {
-                    aiSecretZone = Math.floor(Math.random() * 6);
-                }
-
-                phase = 'choose';
-                updateHUD();
-            }, 1350);
-        }
-
-        // === Oyuncu Köşe Seçimi ===
-        async function pickZone(zoneId) {
-            if (phase !== 'choose') return;
-            ensureAudio();
-
-            if (gameMode === 'online') {
-                if (!onlineRoomCode || myOnlinePick !== null || !userId) return;
-                myOnlinePick = zoneId;
-                updateHUD();
-                try {
-                    const field = isHost ? 'hostPick' : 'guestPick';
-                    await updateDoc(getRoomDocRef(onlineRoomCode), { [field]: zoneId });
-                } catch (e) {
-                    console.warn('Seçim gönderilemedi:', e);
-                }
-                return;
             }
 
-            if (role === 'attack') {
-                resolveKick(zoneId, aiSecretZone, true);
-            } else {
-                resolveKick(aiSecretZone, zoneId, false);
-            }
-        }
-
-        // === Online Oda Kur / Katıl / WhatsApp ===
-        function subscribeToRoom(code) {
-            if (unsubRoom) unsubRoom();
-            unsubRoom = onSnapshot(getRoomDocRef(code), (snap) => {
-                if (!snap.exists()) return;
-                const data = snap.data();
-                onlineData = data;
-
-                if (data.status === 'playing' && startScreen && !startScreen.classList.contains('hidden')) {
-                    playerScore = 0;
-                    aiScore = 0;
-                    playerShots = [];
-                    aiShots = [];
-                    roundNumber = 1;
-                    role = isHost ? 'attack' : 'defend';
-                    myOnlinePick = null;
-                    phase = 'choose';
-                    startScreen.classList.add('hidden');
-                    gameOverScreen.classList.add('hidden');
-                    footerStatus.textContent = `Canlı Oda: ${code}`;
-                    updateHUD();
+            // === Kontroller (Mouse, Touch, Klavye 1-6 / QWEASD / Ok Tuşları + Space) ===
+            function getZoneAtPoint(px, py) {
+                for (let i = 0; i < 6; i++) {
+                    const r = getZoneRect(i);
+                    if (px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h) return i;
                 }
+                return -1;
+            }
 
-                if (data.status === 'playing' && data.hostPick !== null && data.guestPick !== null && phase === 'choose') {
-                    const hPick = data.hostPick;
-                    const gPick = data.guestPick;
-                    const shooterIsPlayer = role === 'attack';
+            if (canvas) {
+                canvas.addEventListener('pointermove', (e) => {
+                    const rect = canvas.getBoundingClientRect();
+                    const z = getZoneAtPoint(e.clientX - rect.left, e.clientY - rect.top);
+                    if (z !== -1) hoveredZone = z;
+                });
 
-                    const shooterZone = (data.turn === 'host')
-                        ? hPick
-                        : gPick;
-                    const keeperZone = (data.turn === 'host')
-                        ? gPick
-                        : hPick;
+                canvas.addEventListener('pointerdown', (e) => {
+                    if (phase !== 'choose') return;
+                    const rect = canvas.getBoundingClientRect();
+                    const z = getZoneAtPoint(e.clientX - rect.left, e.clientY - rect.top);
+                    if (z !== -1) pickZone(z);
+                });
+            }
 
-                    if (isHost) {
-                        updateDoc(getRoomDocRef(code), {
-                            hostPick: null,
-                            guestPick: null,
-                            turn: data.turn === 'host' ? 'guest' : 'host'
-                        }).catch(() => {});
+            window.addEventListener('keydown', (e) => {
+                if (phase !== 'choose') return;
+                const k = e.key.toLowerCase();
+                const directMap = { '1': 0, '2': 1, '3': 2, '4': 3, '5': 4, '6': 5, 'q': 0, 'w': 1, 'e': 2, 'a': 3, 's': 4, 'd': 5 };
+                if (k in directMap) {
+                    pickZone(directMap[k]);
+                    return;
+                }
+                let col = selectedKeyZone % 3;
+                let row = Math.floor(selectedKeyZone / 3);
+                if (e.key === 'ArrowLeft') col = (col + 2) % 3;
+                else if (e.key === 'ArrowRight') col = (col + 1) % 3;
+                else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') row = 1 - row;
+                else if (e.code === 'Space' || e.key === 'Enter') {
+                    e.preventDefault();
+                    pickZone(selectedKeyZone);
+                    return;
+                } else return;
+                selectedKeyZone = row * 3 + col;
+                hoveredZone = selectedKeyZone;
+            });
+
+            if (startBtn) startBtn.addEventListener('click', startSoloGame);
+
+            if (replayBtn) {
+                replayBtn.addEventListener('click', () => {
+                    if (gameMode === 'online') {
+                        if (conn && conn.open) {
+                            try { conn.send({ type: 'rematch' }); } catch (e) {}
+                            startOnlineMatch();
+                        } else {
+                            goHome();
+                        }
+                    } else {
+                        startSoloGame();
                     }
+                });
+            }
 
-                    resolveKick(shooterZone, keeperZone, shooterIsPlayer);
+            function goHome() {
+                phase = 'menu';
+                cleanupPeer();
+                if (gameOverScreen) gameOverScreen.classList.add('hidden');
+                if (startScreen) startScreen.classList.remove('hidden');
+                if (criticalBanner) criticalBanner.classList.add('hidden');
+                if (turnBadge) turnBadge.classList.add('hidden');
+                if (footerStatus) footerStatus.textContent = 'Hazır';
+            }
+
+            if (homeBtn) homeBtn.addEventListener('click', goHome);
+            if (backMenuBtn) backMenuBtn.addEventListener('click', goHome);
+
+            // === Çizim Döngüsü ===
+            function draw(dt) {
+                if (!ctx) return;
+                ctx.clearRect(0, 0, W, H);
+
+                const grassTop = goalRect.y + goalRect.h;
+
+                // Saha ufuk çizgisi
+                ctx.strokeStyle = 'rgba(0, 243, 255, 0.16)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(0, grassTop);
+                ctx.lineTo(W, grassTop);
+                ctx.stroke();
+
+                // Penaltı noktası
+                const spotX = W / 2;
+                const spotY = H - 56;
+                ctx.fillStyle = 'rgba(0, 243, 255, 0.55)';
+                ctx.beginPath();
+                ctx.arc(spotX, spotY, 5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Kale ağı
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+                ctx.lineWidth = 1;
+                for (let x = goalRect.x; x <= goalRect.x + goalRect.w; x += 22) {
+                    ctx.beginPath(); ctx.moveTo(x, goalRect.y); ctx.lineTo(x, grassTop); ctx.stroke();
                 }
-            }, (err) => {
-                console.warn('Oda dinleme hatası:', err);
-            });
-        }
+                for (let y = goalRect.y; y <= grassTop; y += 22) {
+                    ctx.beginPath(); ctx.moveTo(goalRect.x, y); ctx.lineTo(goalRect.x + goalRect.w, y); ctx.stroke();
+                }
 
-        createRoomBtn.addEventListener('click', async () => {
-            ensureAudio();
-            onlineStatusText.textContent = 'Oda oluşturuluyor...';
-            const ok = await initOnlineAuth();
-            if (!ok) {
-                onlineStatusText.textContent = 'Canlı sunucuya bağlanılamadı.';
-                return;
-            }
-            const code = generateRoomCode();
-            onlineRoomCode = code;
-            isHost = true;
-            await setDoc(getRoomDocRef(code), {
-                hostId: userId,
-                guestId: null,
-                status: 'waiting',
-                turn: 'host',
-                hostPick: null,
-                guestPick: null
-            });
-            roomCodeDisplay.textContent = code;
-            roomInfoBox.classList.remove('hidden');
-            onlineStatusText.textContent = 'Arkadaşının katılması bekleniyor...';
-            subscribeToRoom(code);
-        });
+                // 6 Seçim Bölgesi
+                for (let i = 0; i < 6; i++) {
+                    const r = getZoneRect(i);
+                    const isHover = phase === 'choose' && hoveredZone === i;
+                    const isPicked = gameMode === 'online' && myPick === i;
 
-        joinRoomBtn.addEventListener('click', async () => {
-            ensureAudio();
-            const code = joinCodeInput.value.trim().toUpperCase();
-            if (code.length < 4) {
-                onlineStatusText.textContent = 'Geçerli bir oda kodu gir!';
-                return;
-            }
-            onlineStatusText.textContent = 'Odaya bağlanılıyor...';
-            const ok = await initOnlineAuth();
-            if (!ok) {
-                onlineStatusText.textContent = 'Canlı sunucuya bağlanılamadı.';
-                return;
-            }
-            const snap = await getDoc(getRoomDocRef(code));
-            if (!snap.exists()) {
-                onlineStatusText.textContent = 'Oda bulunamadı!';
-                return;
-            }
-            onlineRoomCode = code;
-            isHost = false;
-            roomCodeDisplay.textContent = code;
-            roomInfoBox.classList.remove('hidden');
-            await updateDoc(getRoomDocRef(code), { guestId: userId, status: 'playing' });
-            subscribeToRoom(code);
-        });
+                    ctx.save();
+                    if (isPicked) {
+                        ctx.fillStyle = 'rgba(255, 215, 0, 0.24)';
+                        ctx.strokeStyle = '#ffd700';
+                        ctx.lineWidth = 3;
+                    } else if (isHover) {
+                        ctx.fillStyle = role === 'attack' ? 'rgba(0, 243, 255, 0.22)' : 'rgba(255, 0, 127, 0.22)';
+                        ctx.strokeStyle = role === 'attack' ? '#00f3ff' : '#ff007f';
+                        ctx.lineWidth = 2.5;
+                    } else {
+                        ctx.fillStyle = 'rgba(0, 0, 0, 0.14)';
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+                        ctx.lineWidth = 1;
+                    }
+                    ctx.fillRect(r.x + 2, r.y + 2, r.w - 4, r.h - 4);
+                    ctx.strokeRect(r.x + 2, r.y + 2, r.w - 4, r.h - 4);
 
-        whatsappShareBtn.addEventListener('click', () => {
-            if (!onlineRoomCode) return;
-            const baseUrl = window.location.href.split('?')[0].split('#')[0];
-            const joinUrl = `${baseUrl}?oda=${onlineRoomCode}`;
-            const shareText = `⚽ NEON PENALTI'da bana karşı oyna!\nOda Kodu: ${onlineRoomCode}\nHemen katıl: ${joinUrl}`;
-            window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
-        });
+                    ctx.fillStyle = isHover || isPicked ? '#ffffff' : 'rgba(255,255,255,0.48)';
+                    ctx.font = `700 ${Math.max(10, Math.min(13, r.w * 0.09))}px Orbitron, sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(ZONES[i].label, r.cx, r.cy);
+                    ctx.restore();
+                }
 
-        copyCodeBtn.addEventListener('click', () => {
-            if (!onlineRoomCode) return;
-            const baseUrl = window.location.href.split('?')[0].split('#')[0];
-            const joinUrl = `${baseUrl}?oda=${onlineRoomCode}`;
-            const ta = document.createElement('textarea');
-            ta.value = joinUrl;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            copyCodeBtn.textContent = '✅ Link Kopyalandı';
-            setTimeout(() => { copyCodeBtn.textContent = '📋 Kopyala'; }, 1500);
-        });
-
-        // === Giriş Olayları ===
-        function getZoneAtPoint(px, py) {
-            for (let i = 0; i < 6; i++) {
-                const r = getZoneRect(i);
-                if (px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h) return i;
-            }
-            return -1;
-        }
-
-        canvas.addEventListener('pointermove', (e) => {
-            const rect = canvas.getBoundingClientRect();
-            hoveredZone = getZoneAtPoint(e.clientX - rect.left, e.clientY - rect.top);
-        });
-
-        canvas.addEventListener('pointerdown', (e) => {
-            if (phase !== 'choose') return;
-            const rect = canvas.getBoundingClientRect();
-            const z = getZoneAtPoint(e.clientX - rect.left, e.clientY - rect.top);
-            if (z !== -1) pickZone(z);
-        });
-
-        window.addEventListener('keydown', (e) => {
-            if (phase !== 'choose') return;
-            const map = { '1': 0, '2': 1, '3': 2, '4': 3, '5': 4, '6': 5, 'q': 0, 'w': 1, 'e': 2, 'a': 3, 's': 4, 'd': 5 };
-            const k = e.key.toLowerCase();
-            if (k in map) pickZone(map[k]);
-        });
-
-        startBtn.addEventListener('click', startSoloGame);
-        replayBtn.addEventListener('click', () => {
-            if (gameMode === 'online') {
-                gameOverScreen.classList.add('hidden');
-                startScreen.classList.remove('hidden');
-            } else {
-                startSoloGame();
-            }
-        });
-        const goHome = () => {
-            phase = 'menu';
-            if (unsubRoom) { unsubRoom(); unsubRoom = null; }
-            gameOverScreen.classList.add('hidden');
-            startScreen.classList.remove('hidden');
-            criticalBanner.classList.add('hidden');
-            turnBadge.classList.add('hidden');
-        };
-        homeBtn.addEventListener('click', goHome);
-        backMenuBtn.addEventListener('click', goHome);
-
-        // === Çizim Döngüsü ===
-        function draw(dt) {
-            ctx.clearRect(0, 0, W, H);
-
-            // Saha çizgileri
-            ctx.strokeStyle = 'rgba(0, 243, 255, 0.14)';
-            ctx.lineWidth = 2;
-            const grassTop = goalRect.y + goalRect.h;
-            ctx.beginPath();
-            ctx.moveTo(0, grassTop);
-            ctx.lineTo(W, grassTop);
-            ctx.stroke();
-
-            // Penaltı noktası
-            const spotX = W / 2;
-            const spotY = H - 56;
-            ctx.fillStyle = 'rgba(0, 243, 255, 0.5)';
-            ctx.beginPath();
-            ctx.arc(spotX, spotY, 5, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Kale ağı
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-            ctx.lineWidth = 1;
-            for (let x = goalRect.x; x <= goalRect.x + goalRect.w; x += 22) {
-                ctx.beginPath(); ctx.moveTo(x, goalRect.y); ctx.lineTo(x, grassTop); ctx.stroke();
-            }
-            for (let y = goalRect.y; y <= grassTop; y += 22) {
-                ctx.beginPath(); ctx.moveTo(goalRect.x, y); ctx.lineTo(goalRect.x + goalRect.w, y); ctx.stroke();
-            }
-
-            // 6 Seçim Bölgesi
-            for (let i = 0; i < 6; i++) {
-                const r = getZoneRect(i);
-                const isHover = phase === 'choose' && hoveredZone === i;
-                const isMyOnline = gameMode === 'online' && myOnlinePick === i;
-
+                // Kale direkleri
                 ctx.save();
-                if (isMyOnline) {
-                    ctx.fillStyle = 'rgba(255, 230, 0, 0.22)';
-                    ctx.strokeStyle = '#ffe600';
-                    ctx.lineWidth = 3;
-                } else if (isHover) {
-                    ctx.fillStyle = role === 'attack' ? 'rgba(0, 243, 255, 0.22)' : 'rgba(255, 0, 127, 0.22)';
-                    ctx.strokeStyle = role === 'attack' ? '#00f3ff' : '#ff007f';
-                    ctx.lineWidth = 2.5;
-                } else {
-                    ctx.fillStyle = 'rgba(0, 0, 0, 0.12)';
-                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
-                    ctx.lineWidth = 1;
-                }
-                ctx.fillRect(r.x + 2, r.y + 2, r.w - 4, r.h - 4);
-                ctx.strokeRect(r.x + 2, r.y + 2, r.w - 4, r.h - 4);
+                ctx.strokeStyle = '#ffffff';
+                ctx.shadowColor = '#00f3ff';
+                ctx.shadowBlur = 18;
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.moveTo(goalRect.x, grassTop);
+                ctx.lineTo(goalRect.x, goalRect.y);
+                ctx.lineTo(goalRect.x + goalRect.w, goalRect.y);
+                ctx.lineTo(goalRect.x + goalRect.w, grassTop);
+                ctx.stroke();
+                ctx.restore();
 
-                ctx.fillStyle = isHover ? '#ffffff' : 'rgba(255,255,255,0.45)';
-                ctx.font = `700 ${Math.max(10, Math.min(13, r.w * 0.09))}px Orbitron, sans-serif`;
+                // Animasyon
+                if (phase === 'animating') {
+                    animProgress = Math.min(1, animProgress + dt * 2.5);
+                }
+
+                // Kaleci
+                const kStartX = W / 2;
+                const kStartY = grassTop - 32;
+                let kX = kStartX, kY = kStartY;
+                if (phase === 'animating' && keeperDiveZone !== -1) {
+                    const kr = getZoneRect(keeperDiveZone);
+                    const ease = 1 - Math.pow(1 - animProgress, 3);
+                    kX = kStartX + (kr.cx - kStartX) * ease;
+                    kY = kStartY + (kr.cy - kStartY) * ease;
+                }
+                ctx.save();
+                const kColor = role === 'attack' ? '#ff007f' : '#00f3ff';
+                ctx.shadowColor = kColor;
+                ctx.shadowBlur = 18;
+                ctx.fillStyle = kColor;
+                ctx.beginPath();
+                ctx.arc(kX, kY, 20, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#070711';
+                ctx.font = '18px sans-serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(ZONES[i].label, r.cx, r.cy);
+                ctx.fillText('🧤', kX, kY + 1);
                 ctx.restore();
-            }
 
-            // Kale direkleri
-            ctx.save();
-            ctx.strokeStyle = '#ffffff';
-            ctx.shadowColor = '#00f3ff';
-            ctx.shadowBlur = 18;
-            ctx.lineWidth = 6;
-            ctx.beginPath();
-            ctx.moveTo(goalRect.x, grassTop);
-            ctx.lineTo(goalRect.x, goalRect.y);
-            ctx.lineTo(goalRect.x + goalRect.w, goalRect.y);
-            ctx.lineTo(goalRect.x + goalRect.w, grassTop);
-            ctx.stroke();
-            ctx.restore();
+                // Top ve neon izi
+                let bX = spotX, bY = spotY, bR = 16;
+                if (phase === 'animating' && shotTargetZone !== -1) {
+                    const br = getZoneRect(shotTargetZone);
+                    const ease = 1 - Math.pow(1 - animProgress, 2.4);
+                    bX = spotX + (br.cx - spotX) * ease;
+                    bY = spotY + (br.cy - spotY) * ease - Math.sin(animProgress * Math.PI) * 38;
+                    bR = 16 - animProgress * 5;
+                    ballTrail.push({ x: bX, y: bY, r: bR });
+                    if (ballTrail.length > 10) ballTrail.shift();
+                }
 
-            // Animasyon ilerlemesi
-            if (phase === 'animating') {
-                animProgress = Math.min(1, animProgress + dt * 2.6);
-            }
+                for (let i = 0; i < ballTrail.length; i++) {
+                    const t = ballTrail[i];
+                    const ratio = (i + 1) / ballTrail.length;
+                    ctx.fillStyle = `rgba(0, 243, 255, ${ratio * 0.35})`;
+                    ctx.beginPath();
+                    ctx.arc(t.x, t.y, t.r * ratio, 0, Math.PI * 2);
+                    ctx.fill();
+                }
 
-            // Kaleci
-            const kStartX = W / 2;
-            const kStartY = grassTop - 32;
-            let kX = kStartX, kY = kStartY;
-            if (phase === 'animating' && keeperDiveZone !== -1) {
-                const kr = getZoneRect(keeperDiveZone);
-                const ease = 1 - Math.pow(1 - animProgress, 3);
-                kX = kStartX + (kr.cx - kStartX) * ease;
-                kY = kStartY + (kr.cy - kStartY) * ease;
-            }
-            ctx.save();
-            ctx.shadowColor = role === 'attack' ? '#ff007f' : '#00f3ff';
-            ctx.shadowBlur = 18;
-            ctx.fillStyle = role === 'attack' ? '#ff007f' : '#00f3ff';
-            ctx.beginPath();
-            ctx.arc(kX, kY, 20, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#070711';
-            ctx.font = '18px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText('🧤', kX, kY + 1);
-            ctx.restore();
-
-            // Top
-            let bX = spotX, bY = spotY, bR = 16;
-            if (phase === 'animating' && shotTargetZone !== -1) {
-                const br = getZoneRect(shotTargetZone);
-                const ease = 1 - Math.pow(1 - animProgress, 2.5);
-                bX = spotX + (br.cx - spotX) * ease;
-                bY = spotY + (br.cy - spotY) * ease - Math.sin(animProgress * Math.PI) * 35;
-                bR = 16 - animProgress * 5;
-            }
-            ctx.save();
-            ctx.shadowColor = '#00f3ff';
-            ctx.shadowBlur = 20;
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(bX, bY, bR, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-
-            // Parçacıklar
-            for (let i = particles.length - 1; i >= 0; i--) {
-                const p = particles[i];
-                p.x += p.vx; p.y += p.vy; p.alpha -= p.decay;
-                if (p.alpha <= 0) { particles.splice(i, 1); continue; }
                 ctx.save();
-                ctx.globalAlpha = p.alpha;
-                ctx.fillStyle = p.color;
+                ctx.shadowColor = '#00f3ff';
+                ctx.shadowBlur = 20;
+                ctx.fillStyle = '#ffffff';
                 ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.arc(bX, bY, bR, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.restore();
-            }
 
-            // Yüzen yazılar
-            for (let i = popups.length - 1; i >= 0; i--) {
-                const pop = popups[i];
-                pop.y += pop.vy; pop.alpha -= 0.018;
-                if (pop.alpha <= 0) { popups.splice(i, 1); continue; }
-                ctx.save();
-                ctx.globalAlpha = pop.alpha;
-                ctx.font = '900 22px Orbitron, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillStyle = pop.color;
-                ctx.shadowColor = pop.color;
-                ctx.shadowBlur = 14;
-                ctx.fillText(pop.text, pop.x, pop.y);
-                ctx.restore();
-            }
-        }
-
-        function loop(now) {
-            const dt = Math.min(0.05, (now - lastTime) / 1000 || 0);
-            lastTime = now;
-            draw(dt);
-            requestAnimationFrame(loop);
-        }
-
-        // URL'de ?oda=KOD varsa otomatik katıl
-        async function checkAutoJoinFromUrl() {
-            try {
-                const params = new URLSearchParams(window.location.search);
-                const autoCode = (params.get('oda') || '').trim().toUpperCase();
-                if (autoCode.length >= 4) {
-                    setMode('online');
-                    joinCodeInput.value = autoCode;
-                    roomInfoBox.classList.remove('hidden');
-                    roomCodeDisplay.textContent = autoCode;
-                    onlineStatusText.textContent = `Odaya bağlanılıyor: ${autoCode}...`;
-                    const ok = await initOnlineAuth();
-                    if (!ok) {
-                        onlineStatusText.textContent = 'Canlı sunucuya bağlanılamadı.';
-                        return;
-                    }
-                    const snap = await getDoc(getRoomDocRef(autoCode));
-                    if (!snap.exists()) {
-                        onlineStatusText.textContent = 'Oda bulunamadı veya süresi doldu!';
-                        return;
-                    }
-                    onlineRoomCode = autoCode;
-                    isHost = false;
-                    await updateDoc(getRoomDocRef(autoCode), { guestId: userId, status: 'playing' });
-                    subscribeToRoom(autoCode);
+                // Parçacıklar
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.alpha -= p.decay;
+                    if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
                 }
-            } catch (e) {
-                console.warn('Otomatik oda katılımı başarısız:', e);
-            }
-        }
 
-        window.onload = function () {
-            resizeCanvas();
-            updateHUD();
-            lastTime = performance.now();
-            requestAnimationFrame(loop);
-            checkAutoJoinFromUrl();
-        };
+                // Yüzen yazılar
+                for (let i = popups.length - 1; i >= 0; i--) {
+                    const pop = popups[i];
+                    pop.y += pop.vy;
+                    pop.alpha -= 0.018;
+                    if (pop.alpha <= 0) { popups.splice(i, 1); continue; }
+                    ctx.save();
+                    ctx.globalAlpha = pop.alpha;
+                    ctx.font = '900 22px Orbitron, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = pop.color;
+                    ctx.shadowColor = pop.color;
+                    ctx.shadowBlur = 14;
+                    ctx.fillText(pop.text, pop.x, pop.y);
+                    ctx.restore();
+                }
+            }
+
+            function loop(now) {
+                const dt = Math.min(0.05, (now - lastTime) / 1000 || 0);
+                lastTime = now;
+                draw(dt);
+                requestAnimationFrame(loop);
+            }
+
+            // URL'de ?oda=KOD varsa otomatik bağlan
+            function checkUrlRoom() {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    const autoCode = (params.get('oda') || '').trim().toUpperCase();
+                    if (autoCode.length >= 4) {
+                        setMode('online');
+                        if (joinCodeInput) joinCodeInput.value = autoCode;
+                        setOnlineStatus('Oda linki algılandı, bağlanılıyor: ' + autoCode + '...', false);
+                        setTimeout(() => joinOnlineRoom(autoCode), 400);
+                    }
+                } catch (e) {}
+            }
+
+            window.onload = function () {
+                resizeCanvas();
+                updateHUD();
+                lastTime = performance.now();
+                requestAnimationFrame(loop);
+                checkUrlRoom();
+            };
+        })();
     </script>
 </body>
 </html>
